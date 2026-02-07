@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine ❤️</title>
+
+  <!-- Handwritten font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 90%;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ccc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img {
+      width: 180px;
+      border-radius: 20px;
+      margin-top: 15px;
+    }
+
+    .handwritten {
+      font-family: 'Dancing Script', cursive;
+      font-size: 26px;
+      color: #ff4d6d;
+      opacity: 0;
+      animation: fadeInOut 8s ease-in-out forwards;
+      line-height: 1.6;
+      margin-top: 20px;
+      white-space: pre-line;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .loveEmoji {
+      position: fixed;
+      bottom: -40px;
+      font-size: 30px;
+      animation: floatLove ease-in-out forwards;
+      filter: drop-shadow(0 0 10px pink);
+    }
+
+    @keyframes floatLove {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="main">
+    <h1>Obiamaka ❤️<br>Will you be my Valentine?</h1>
+    <img src="obiamaka.jpeg" alt="Obiamaka">
+    <div>
+      <button id="yesBtn" onclick="acceptLove()">Yes 💖</button>
+      <button id="noBtn" onclick="moveNo()">No 😒</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="surprises">
+    <h1>Yahhhhh ❤️❤️</h1>
+    <button onclick="surprise1()">Surprise 1 💌</button>
+    <button onclick="surprise2()">Surprise 2 💋</button>
+    <button onclick="surprise3()">Surprise 3 🌙</button>
+    <div id="messageBox"></div>
+  </div>
+
+  <script>
+    let yesScale = 1;
+
+    function moveNo() {
+      const noBtn = document.getElementById('noBtn');
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      yesScale += 0.15;
+      document.getElementById('yesBtn').style.transform = `scale(${yesScale})`;
+    }
+
+    function acceptLove() {
+      document.getElementById('main').classList.add('hidden');
+      document.getElementById('surprises').classList.remove('hidden');
+    }
+
+    function showTextSlowly(text) {
+      const box = document.getElementById('messageBox');
+      box.className = 'handwritten';
+      box.innerHTML = '';
+      let i = 0;
+      const interval = setInterval(() => {
+        box.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+      }, 50);
+    }
+
+    function surprise1() {
+      showTextSlowly("Obiamaka ❤️\n\nLoving you feels like home. You are my softness, my smile, my calm, and my favorite forever. Every heartbeat whispers your name, and every day with you feels like a blessing 💕");
+    }
+
+    function surprise2() {
+      document.body.style.background = 'radial-gradient(circle, #ffccd5, #fff)';
+      for (let i = 0; i < 40; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'loveEmoji';
+        emoji.innerHTML = ['💋','❤️','💕','😍','💖'][Math.floor(Math.random()*5)];
+        emoji.style.left = Math.random() * 100 + 'vw';
+        emoji.style.animationDuration = 3 + Math.random() * 2 + 's';
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+      }
+    }
+
+    function surprise3() {
+      showTextSlowly("Come over on Tuesday… let me show you what Valentine really feels like 😌🌚❤️");
+    }
+  </script>
+
+</body>
+</html>
